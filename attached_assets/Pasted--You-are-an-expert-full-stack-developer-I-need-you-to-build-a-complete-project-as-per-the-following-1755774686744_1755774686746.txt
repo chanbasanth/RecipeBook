@@ -1,0 +1,107 @@
+"You are an expert full-stack developer. I need you to build a complete project as per the following assignment requirements. Tech stack: Spring Boot (Java) for backend, SQL (PostgreSQL) for database, and React with Tailwind CSS for frontend.
+
+Assignment requirements:
+
+Parse JSON file (US_recipes.json)
+
+Read recipe data and clean it: convert NaN values for numeric fields (rating, prep_time, cook_time, total_time) into NULL.
+
+Use Jackson (ObjectMapper) in Spring Boot to parse JSON.
+
+Database (PostgreSQL)
+
+Schema with table recipes containing:
+
+id SERIAL PRIMARY KEY
+
+cuisine VARCHAR(100)
+
+title VARCHAR(255)
+
+rating FLOAT
+
+prep_time INTEGER
+
+cook_time INTEGER
+
+total_time INTEGER
+
+description TEXT
+
+nutrients JSONB
+
+serves VARCHAR(50)
+
+Provide SQL schema + insert script.
+
+Backend (Spring Boot)
+
+Create Recipe entity, Repository (Spring Data JPA), and Service.
+
+REST Endpoints:
+
+GET /api/recipes → Paginated & sorted by rating desc. Query params: page, limit. Response must return {page, limit, total, data}.
+
+GET /api/recipes/search → Supports filters:
+
+calories (<=400, >=200, =300)
+
+title (partial match)
+
+cuisine (exact match)
+
+total_time (<=120)
+
+rating (>=4.5)
+
+Use parameterized queries in JPA to prevent SQL injection.
+
+Return proper status codes & error handling.
+
+Frontend (React + Tailwind CSS)
+
+Build a recipe table with columns: Title (truncate long), Cuisine, Rating (stars), Total Time, Serves.
+
+Support pagination (page, limit → 15–50).
+
+Support filters that call /api/recipes/search.
+
+Add a drawer (side panel) on row click, showing:
+
+Header: Title & Cuisine
+
+Body: Description, Total Time, expandable Prep/Cook Time
+
+Nutrients table (calories, carbohydrateContent, cholesterolContent, fiberContent, proteinContent, saturatedFatContent, sodiumContent, sugarContent, fatContent).
+
+Fallback messages:
+
+"No results found" (search returns 0)
+
+"No data available" (empty dataset).
+
+Deliverables
+
+Spring Boot project with source code.
+
+SQL schema + data insertion script.
+
+React frontend project with Tailwind CSS.
+
+README.md with setup instructions for DB, backend, frontend.
+
+Instructions:
+
+Provide me the complete code for backend (Spring Boot), SQL schema, and frontend (React).
+
+Structure the answer in sections:
+
+Database schema (SQL)
+
+Spring Boot project (entities, repos, services, controllers, application.properties)
+
+React project (components, API calls, UI with Tailwind)
+
+README.md with setup & testing instructions.
+
+Ensure clean, production-ready code with comments.
